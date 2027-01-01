@@ -1,0 +1,14 @@
+{
+  "name": "jogo-eco",
+  "version": "1.0.0",
+  "description": "Jogo de navegador: um labirinto invisível que só aparece quando você bate palma.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node servidor.js",
+    "test": "node --test testes/*.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
