@@ -4,7 +4,11 @@ Jogo de navegador em um labirinto invisível. Cada palma solta uma onda de som q
 
 ![Partida na fase 4: a palma desenhou as paredes, um sino respondeu e um morador de orelhas grandes acordou](capturas/palma.png)
 
-## Como se joga
+## Como jogar
+
+**[Jogar agora](https://llarasouzan.github.io/jogo-eco/)**
+
+Funciona no computador e no celular, sem instalar nada.
 
 - **Bata palma** para ver as paredes. Segurar por mais tempo leva o som mais longe.
 - **Pegue todos os sinos.** Eles respondem quando o som passa por eles. Depois, siga o som da saída.
@@ -39,7 +43,7 @@ Cada palma é um anel de 200 raios. Cada raio anda em linha reta, bate nas pared
 - Busca em largura para gerar os caminhos dos moradores e conferir se a fase tem saída
 - `localStorage` para guardar as fases liberadas e as estrelas
 
-## Como rodar
+## Como rodar no seu computador
 
 Precisa do [Node.js](https://nodejs.org) 22 ou mais novo. Não há nada para instalar.
 
