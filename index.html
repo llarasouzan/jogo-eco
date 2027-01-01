@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Eco: um labirinto que só aparece com palmas</title>
+  <meta name="description" content="Jogo de navegador: bata palma para ver as paredes do labirinto, mas cuidado com quem mora nele.">
+  <meta name="theme-color" content="#f5bd2a">
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <main id="inicio" class="inicio">
+    <div class="abertura">
+      <h1 aria-label="Eco">
+        <svg viewBox="0 0 330 120" aria-hidden="true">
+          <g class="eco eco-3"><use href="#letras"/></g>
+          <g class="eco eco-2"><use href="#letras"/></g>
+          <g class="eco eco-1"><use href="#letras"/></g>
+          <defs>
+            <g id="letras">
+              <path d="M78 15H15V105H78M15 60H66"/>
+              <path d="M178 32A45 45 0 1 0 178 88"/>
+              <circle cx="255" cy="60" r="45"/>
+            </g>
+          </defs>
+        </svg>
+      </h1>
+      <p class="lema">O labirinto é invisível. Bata palma.</p>
+    </div>
+    <ul class="regras">
+      <li>O som desenha as paredes por um instante.</li>
+      <li>Pegue os sinos e siga o som da saída.</li>
+      <li>Quem mora ali acorda e vai até o lugar da palma.</li>
+    </ul>
+    <button id="botao-jogar" class="principal" type="button">Começar</button>
+    <nav aria-label="Escolher a fase">
+      <ol id="lista-fases"></ol>
+    </nav>
+    <p class="controles controles-teclado"><b>Setas</b> ou WASD andam. <b>Espaço</b> bate palma: segure para bater mais forte. <b>P</b> pausa.</p>
+    <p class="controles controles-toque">Use as setas na tela para andar e segure Palma para bater mais forte.</p>
+  </main>
+
+  <div id="jogo" class="jogo" hidden>
+    <header>
+      <p id="nome-fase" class="nome-fase"></p>
+      <p id="sinos" class="itens" role="status"></p>
+      <p id="vidas" class="itens" role="status"></p>
+      <p id="palmas" class="palmas" role="status"></p>
+      <div class="botoes">
+        <button id="botao-som" type="button" aria-pressed="true">Som ligado</button>
+        <button id="botao-pausa" type="button">Pausar</button>
+      </div>
+    </header>
+    <div id="palco">
+      <canvas id="tela" tabindex="0" aria-label="Labirinto visto de cima"></canvas>
+      <section id="aviso" aria-labelledby="aviso-titulo" hidden>
+        <h2 id="aviso-titulo"></h2>
+        <ul id="aviso-estrelas"></ul>
+        <p id="aviso-texto"></p>
+        <div class="acoes">
+          <button id="aviso-principal" class="principal" type="button"></button>
+          <button id="aviso-inicio" type="button">Voltar ao início</button>
+        </div>
+      </section>
+    </div>
+    <p id="dica" role="status"></p>
+    <div id="toque">
+      <div class="direcional">
+        <button type="button" data-direcao="cima" aria-label="Andar para cima">▲</button>
+        <button type="button" data-direcao="esquerda" aria-label="Andar para a esquerda">◀</button>
+        <button type="button" data-direcao="direita" aria-label="Andar para a direita">▶</button>
+        <button type="button" data-direcao="baixo" aria-label="Andar para baixo">▼</button>
+      </div>
+      <button type="button" id="botao-palma">Palma</button>
+    </div>
+  </div>
+
+  <noscript>Este jogo precisa de JavaScript.</noscript>
+  <script type="module" src="js/jogo.js"></script>
+</body>
+</html>
